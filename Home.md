@@ -11,9 +11,9 @@ The overall structure of the repository will be:
 ```
 /includes
 /library
-  /custom-music-fonts
   /oll
     - includable-files.ily
+    /music-fonts
     /stylesheets
       - new structure to be discussed
     /templates
