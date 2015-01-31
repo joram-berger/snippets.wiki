@@ -1,0 +1,43 @@
+Given you have properly [installed](Installation) `openLilyLib` you initialize the use of any library with
+
+```lilypond
+\include "openlilylib"
+```
+
+This alone will already extend your available LilyPond syntax by a number of items discussed in [[Common Functionality]]. Once you have first activated the use of `openLilyLib` you can load any library or module from a library through one of
+
+```lilypond
+\loadModule "library/path/to/module"
+\loadModule "library/path/to/module/individual-tool.ily"
+```
+
+This will load the respective module if it hasn't been already loaded (for example from within another library function). It is up to the library maintainers to provide one or the other access method to their
+library, and you'll have to look it up in the individual library's documentation.
+
+---
+
+**TODO: Unified configuration**
+
+---
+
+### Basic Interface for Library Writers
+
+Each library lives in the repository's `/ly` directory and the top-level directory name corresponds to the
+library name.
+
+#### Library Initialization
+
+A library can have a file `__init__.ly` inside its main directory. If present this file is read before 
+*for the first time*  any module from within the library is loaded. So you can use that file for setting up 
+any common infrastructure, for example to initialize shared variables.
+
+#### Directory Structure
+
+Generally we suggest libraries to have flat directory structures, that is usually all files should live
+within the root directory of the library. A hierarchical representation is set up through the metadata
+and tags in particular. However it is of course possible to use subdirectories to group functionality that
+belongs together.
+
+#### Loading Modules and Individual Units
+
+Any directory (and this includes the library's root directory) can contain a `__main__.ily` file which represents the directory as a *module*. Loading that file is considered loading that module, and the file should behave accordingly and load the whole module. The main files are not loaded directly but by passing the containing directory name as the argument to `\loadModule`. If there is a library `test` containing a `sub` directory containing a `__main__.ily` file then `\loadModule "test/sub"` will load `__main__.ily` from within `test`. If you want users to be able to load the library as a whole write the appropriate code in `test/__main__.ily`.
