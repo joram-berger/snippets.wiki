@@ -2,7 +2,9 @@ Welcome to `openLilyLib`, the community project for extending [GNU LilyPond](htt
 general-purpose and specialized libraries. When discussing specifications for LilyPond libraries it
 turned out that the natural way to deploy such libraries is to create *one* global repository that *contains* any number of libraries. So any user just has to obtain one unit to have all libraries available. At the same time this makes it easier to share scores that make use of library code. No need to fiddle around with multiple dependencies, just require one thing and you're done.
 
-Another nice thing for both users and library developers is that we have quite strict opinions on interface consistency. So you can expect any library inside `openLilyLib` to follow certain guidelines and to have a consistent style of documentation. For library developers being inside a meta-library offers a number of common tools readily available. Read more in [[Basic Library Interface]].
+Another nice thing for both users and library developers is that we have quite strict opinions on interface consistency. So you can expect any library inside `openLilyLib` to follow certain guidelines and to have a consistent style of documentation. For library developers being inside a meta-library offers a number of common tools readily available.
+
+Inside `openLilyLib` you'll find individual libraries in the subdirectories below `/ly`. Read more in [[Basic Library Interface]]. *[Disclaimer: Currently there are many more toplevel directories beside `/ly`. These are remainders from the previous structure that have not been moved to their new places yet.]*
 
 
 
