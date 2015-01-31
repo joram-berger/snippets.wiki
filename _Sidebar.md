@@ -3,3 +3,4 @@
 * [[Home]]
     * [[Installation]]
     * [[Basic Library Interface]]
+    * [[Common Functionality]]
