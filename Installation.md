@@ -1,0 +1,1 @@
+"Installing" `openLilyLib` consists of two steps: obtaining the code and making it known to LilyPond.
