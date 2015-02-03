@@ -13,12 +13,22 @@ Version predicates are ways to create switches to conditionally execute code bas
 
 `openLilyLib` provides a set of logging commands that are primarily intended for library authors. The commands `oll:debug`, `oll:log`, `oll:warn`, `oll:error` produce respective console messages, and can be used with a `location` argument if this is available in the actual context. The first message that is actually triggered will open a log file beside the compiled file, with the name `$BASENAME.oll.log`. This contains `openLilyLib`-related log messages.
 
-**TODO: Integrate control in the common configuration interface**
-
 The commands take two or three arguments, an optional `location`, a format string and a value. If a location is present a respective clickable console message is produced, otherwise it will be a plain text message. The `format` string and substitution value follows Scheme's `(format)` syntax.
 
 ```lilypond
 #(oll:warn "This is not an option: ~a" opt)
 ```
 
-(with `opt` being a Scheme variable defined before)
+(with `opt` being a Scheme variable defined before).
+
+The output produced by logging commands can be limited through the configuration
+interface by setting
+
+```lilypond
+\setOllOption global.loglevel [#oll-loglevel-debug |
+#oll-loglevel-log | #oll-loglevel-warning | #oll-loglevel-critical |
+#oll-loglevel-nolog )
+```
+
+Don't forget the hash sign before the constant's name, otherwise you'd store the *name* of the constant.
+
