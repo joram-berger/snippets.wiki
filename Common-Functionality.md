@@ -25,7 +25,7 @@ The output produced by logging commands can be limited through the configuration
 interface by setting
 
 ```lilypond
-\setOllOption global.loglevel [#oll-loglevel-debug |
+\setOption global.loglevel [#oll-loglevel-debug |
 #oll-loglevel-log | #oll-loglevel-warning | #oll-loglevel-critical |
 #oll-loglevel-nolog )
 ```

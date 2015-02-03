@@ -46,7 +46,7 @@ Again, modules are loaded only once, and it is up to the library maintainers to 
 
 ### Unified Configuration
 
-Libraries in `openLilyLib` share a common configuration infrastructure based on three commands: `\registerOption`, `\setOption` and `getOption`. 
+Libraries in `openLilyLib` share a common configuration infrastructure based on three commands: `\registerOption`, `\setOption` and `getOption`.
 
 ```lilypond
 \registerOption <library.path.to.option> <default-value>
@@ -65,7 +65,7 @@ trying to access an unknown option will result in a console warning.
 Options are stored in a hierarchical tree and accessed using the dot-list notation shown above. Having
 the library name as the root element is a convention but not enforced in any way.
 Which options are available and what kind of values they expect is up to the library maintainers and should be
-documented in each library's reference. 
+documented in each library's reference.
 
 ```lilypond
 % Examples:
@@ -90,8 +90,8 @@ library name.
 
 #### Library Initialization
 
-A library can have a file `__init__.ly` inside its main directory. If present this file is read before 
-*for the first time*  any module from within the library is loaded. So you can use that file for setting up 
+A library can have a file `__init__.ly` inside its main directory. If present this file is read before
+*for the first time*  any module from within the library is loaded. So you can use that file for setting up
 any common infrastructure, for example to initialize shared variables.
 
 #### Configuration Management
