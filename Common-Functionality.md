@@ -21,4 +21,4 @@ The commands take two or three arguments, an optional `location`, a format strin
 #(oll:warn "This is not an option: ~a" opt)
 ```
 
-(with `opt` being a Scheme variable defined before
+(with `opt` being a Scheme variable defined before)
