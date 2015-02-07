@@ -7,6 +7,7 @@ Given you have properly [installed](Installation) `openLilyLib` you initialize t
 This alone will already extend your available LilyPond syntax by a number of items discussed in [[Common Functionality]]. Once you have first activated the use of `openLilyLib` you can load any library or module from a library through one of
 
 ```lilypond
+\loadModule "library"
 \loadModule "library/path/to/module"
 \loadModule "library/path/to/module/individual-tool.ily"
 ```
