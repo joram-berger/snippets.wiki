@@ -20,12 +20,12 @@ library, and you'll have to look it up in the individual library's documentation
 Libraries in `openLilyLib` share a common configuration infrastructure. That is, there is a global objects where options for all loaded libraries are stored. `openLilyLib` provides two commands to set and retrieve option values:
 
 ```lilypond
-\setOllOption <library.path.to.option> <value>
-\getOllOption <library.path.to.option>
+\setOption <library.path.to.option> <value>
+\getOption <library.path.to.option>
 
 % Examples
-\setOllOption test.options.one "Hello"
-\getOllOption test.options.one
+\setOption test.options.one "Hello"
+\getOption test.options.one
 ```
 
 Which options are available and what kind of values they expect is up to the library maintainers and should be
@@ -51,16 +51,16 @@ any common infrastructure, for example to initialize shared variables.
 
 #### Configuration Management
 
-It is strongly recommended that libraries use configuration variables to control their behaviour (if any kind of behaviour control is appropriate for the library). For this `openLilyLib` provides a unified infrastructure as already described above. A library can maintain any number of (nested) options that are centrally managed through `openLilyLib`. To make options known to the system (and accessible to the user) use the command in the library's `__init__.ily` file:
+It is strongly recommended that libraries use configuration variables to control their behaviour (if any kind of behaviour control is appropriate for the library). For this `openLilyLib` provides a unified infrastructure as already described above. A library can maintain any number of (nested) options that are centrally managed through `openLilyLib`. To make options known to the system (and accessible to the user) use the `\registerOption` command in the library's `__init__.ily` file:
 
 ```lilypond
-\registerOllOption <library.path.to.option> <default>
+\registerOption <library.path.to.option> <default>
 % Example
-\registerOllOption test.my.option "Hello"
-\registerOllOption test.my.other-option #f
+\registerOption test.my.option "Hello"
+\registerOption test.my.other-option #f
 ```
 
-Options specified this way can be retrieved with `\getOllOption` as described above, and the user can use `\setOllOption` to configure the library's behaviour in concrete projects.
+Options specified this way can be retrieved with `\getOption` as described above, and the user can use `\setOption` to configure the library's behaviour in concrete projects.
 
 Options can have any kind of Scheme value, which also includes (nested) lists or even music expressions (for example key or time signatures or markup). It is up to the library maintainers to make use of that variety, but may we will provide extended functionality to manage complex options in the future.
 
