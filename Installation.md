@@ -14,10 +14,16 @@ Both downloading and cloning can be done wherever you like on your local disk.
 
 "Installing" `openLilyLib` actually means making it available to LilyPond. You do that by adding the `/ly` directory inside the source tree to LilyPond's Include Path. To do this you can use the `-I` command line option, which you will proably want to do inside of a wrapper script. If you use [Frescobaldi](http://frescobaldi.org) as your LilyPond editing environment you can also add that directory to the LilyPond `Preference`s. *TODO: Are there more options?*
 
+*[NOTE: In a preliminary stage of migrating existing content to the new structure you will also have to add
+`openLilyLib`'s root directory to LilyPond's include path. As soon as all existing material has been moved
+this additional step can be ignored.]*
+
 Once you have completed these steps you can use `openLilyLib` through
 
 ```lilypond
 \include "openlilylib"
 ```
 
-For more details please refer to [[Basic Library Interface]].
+This will make the contained libraries available for loading, but it will also implicitly load some common
+functionality that is immediately available to your LilyPond files. For more details please refer to 
+[[Basic Library Interface]].
