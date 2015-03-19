@@ -1,25 +1,55 @@
+### Loading Libraries and Modules
+
 Given you have properly [installed](Installation) `openLilyLib` you initialize the use of any library with
 
 ```lilypond
 \include "openlilylib"
 ```
 
-This alone will already extend your available LilyPond syntax by a number of items discussed in [[Common Functionality]]. Once you have first activated the use of `openLilyLib` you can load any library or module from a library through one of
+This alone will already extend your available LilyPond syntax by a number of items discussed in [[Common Functionality]]. Once you have first activated the use of `openLilyLib` you can load a library through one of
 
 ```lilypond
-\loadModule "library"
-\loadModule "library/path/to/module"
-\loadModule "library/path/to/module/individual-tool.ily"
+\useLibrary <library-name> % Library names are case-insensitive
+\useLibrary \with {
+  option-1 = value
+  option-2 = value
+}
+<library-name>
+
+% Example
+\include "openlilylib"
+\useLibrary GridLY
 ```
 
-This will load the respective module if it hasn't been already loaded (for example from within another library function). It is up to the library maintainers to provide one or the other access method to their
-library, and you'll have to look it up in the individual library's documentation.
+This will load the given library if it hasn't already been loaded (libraries and modules are kept track of
+and only loaded once). Whether or not a given library supports options is up to the library maintainers and
+can be looked up in the respective library's documentation.
+
+Some libraries are self-contained units while others provide more control over using their contents by giving
+access to their individual modules that can be loaded through one of
+
+```lilypond
+\useModule <library>.path.to.module
+\useModule \with {
+  option-1 = value
+  option-2 = value
+}
+<library>.path.to.module
+
+% Example:
+\include "openlilylib"
+\useLibrary ScholarLY
+\useModule scholarly.annotate
+```
+
+Again, modules are loaded only once, and it is up to the library maintainers to provide options or not.
 
 ### Unified Configuration
 
-Libraries in `openLilyLib` share a common configuration infrastructure. That is, there is a global objects where options for all loaded libraries are stored. `openLilyLib` provides two commands to set and retrieve option values:
+Libraries in `openLilyLib` share a common configuration infrastructure based on three commands: `\registerOption`, `\setOption` and `getOption`. 
 
 ```lilypond
+\registerOption <library.path.to.option> <default-value>
 \setOption <library.path.to.option> <value>
 \getOption <library.path.to.option>
 
@@ -28,17 +58,32 @@ Libraries in `openLilyLib` share a common configuration infrastructure. That is,
 \getOption test.options.one
 ```
 
-Which options are available and what kind of values they expect is up to the library maintainers and should be
-documented in each library's reference. As an end-user you will probably only need to `\set` options to
-override the default values provided by the library. Options are stored as a tree and are referenced in
-LilyPond's dot-list notation, with the first element being the library name. Libraries can use flat or
-hierarchical structures to manage their options. As values any Scheme value can be stored, but as said it is
-up to the library to make use of any values.
+End users will usually only use `\setOption` do configure the behaviour of a module by overriding the default
+values provided by the library. Only options can be set that have been prepared through `\registerOption`,
+trying to access an unknown option will result in a console warning.
 
-Only options can be set or retrieved that are explicitly registered by the library, so using the commands with
-non-existent paths will issue a console/log warning.
+Options are stored in a hierarchical tree and accessed using the dot-list notation shown above. Having
+the library name as the root element is a convention but not enforced in any way.
+Which options are available and what kind of values they expect is up to the library maintainers and should be
+documented in each library's reference. 
+
+```lilypond
+% Examples:
+\setOption scholarly.annotate.print ##t
+\setOption comptools.page-breaks #'(20 37 52 66 83 91)
+```
+
+However, users can make use of that unified interface for storing arbitrary data they may use. For this
+options can be created using `\registerOption path.to.option <initial-value>` and later modified or retrieved
+using the `\get/\set` commands.  
+For advanced usages (e.g. iterating over a set of related options) it is possible to use the helper commands
+`\setChildOption` and `\getChildOption` that will be documented in the Contributor's Guide (**TODO**).
+
 
 ### Basic Interface for Library Writers
+
+**TODO: All of the following should be moved to a dedicated Contributor's Guide. It was a bad idea
+in the first draft to mix things up that way.**
 
 Each library lives in the repository's `/ly` directory and the top-level directory name corresponds to the
 library name.
