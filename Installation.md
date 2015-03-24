@@ -2,9 +2,12 @@
 
 ### Getting `openLilyLib`
 
-There are two (and a half) ways to obtain `openLilyLib in the first place. The easiest way is to download the repository through direct download of the [ZIP file](https://github.com/openlilylib/openlilylib/archive/master.zip) (you can also reach it through the "Download ZIP" button on the [home page](https://github.com/openlilylib/openlilylib)). This always represents the latest state of all contained projects, but it is a one-time solution.
+There are two (and a half) ways to obtain `openLilyLib` in the first place. The easiest way is to download the repository through direct download of the [ZIP file](https://github.com/openlilylib/openlilylib/archive/master.zip) (you can reach it through the "Download ZIP" button on the [home page](https://github.com/openlilylib/openlilylib)). This always represents the latest state of all contained projects, but it is a solution that has to be repeated for each update.
 
-Clearly the best way to get hold of `openLilyLib`s code is to *clone* the repository through Git. If you're not familiar with Git (or version control in general) you should still consider going that way. a) we *strongly* recommend using version control for working with LilyPond and b) there are nice introductory materials available [here on GitHub](https://help.github.com/articles/set-up-git/) that make it pretty easy to get you going. (However, we recommend working on the command line at least until you get more familiar with what actually happens under the hood.)
+Clearly the best way to get hold of `openLilyLib`s code is to *clone* the repository through Git. 
+Even if you're not familiar with Git (or version control in general) we encourage you to go that way.
+We *strongly* encourage any LilyPond user to use version control, and managing the `openLilyLib`
+installation could be a good starter to become acquainted with it.
 
 If you consider contributing to `openLilyLib` you should rather *fork* the repository (the `Fork` button on the top right corner of the overview window) and clone your personal copy. After that you should add the main repository with `git remote add upstream https://github.com/openlilylib/openlilylib.git`. There are other ways to do that but this is the most straightforward approach.
 
@@ -26,4 +29,4 @@ Once you have completed these steps you can use `openLilyLib` through
 
 This will make the contained libraries available for loading, but it will also implicitly load some common
 functionality that is immediately available to your LilyPond files. For more details please refer to 
-[[Basic Library Interface]].
+[[General Interface]].
