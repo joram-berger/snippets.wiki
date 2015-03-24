@@ -28,7 +28,8 @@ substitution value follows Scheme's `(format)` syntax.
 ```
 
 `data` is a Scheme variable defined before. Usually these logging functions are
-used within Scheme functions but it can of course be used
+used within Scheme functions but it can of course be used to produce logging
+information about general LilyPond macros.
 
 
 The output produced by logging commands can be limited through the configuration
