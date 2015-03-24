@@ -1,83 +1,129 @@
-### Loading Libraries and Modules
+# General Usage of openLilyLib
 
-Given you have properly [installed](Installation) `openLilyLib` you initialize the use of any library with
+## Loading Libraries and Modules
+
+### Initializing openLilyLib
+
+Given you have properly [installed](Installation) `openLilyLib` you initialize it
+by inserting
 
 ```lilypond
 \include "openlilylib"
 ```
 
-This alone will already extend your available LilyPond syntax by a number of items discussed in [[Common Functionality]]. Once you have first activated the use of `openLilyLib` you can load a library through one of
+at the top of your input file.  If you have several input files (or e.g. library
+files) you can use that command multiple times without worries as `openLilyLib`
+will only be included and parsed once.
+
+Once `openLilyLib` has been initialized you have access to the libraries that
+are its individual parts.  But apart from this you will already have access to
+`openLilyLib`'s infrastructure, which consists of several concepts and a number
+of useful commands.  (Basically `openLilyLib` makes the functionality it needs
+for itself available for end users or library developers.)  This is discussed
+in [Common Functionality](Common-Functionality).
+
+This page describes the general concepts and commands for using `openLilyLib`.
+For information on any given library please refer to the library's documentation.
+
+### Loading Libraries
+
+`openLilyLib` is a collection of *libraries* that extend LilyPond's functionality
+with specific features.  In order to use these features a library has to be
+loaded with the command `\useLibrary` which exists in two forms:
 
 ```lilypond
 \useLibrary <library-name> % Library names are case-insensitive
+
 \useLibrary \with {
-  option-1 = value
-  option-2 = value
+  optionOne = value        % option values can be of any Scheme type
+  optionTwo = value
 }
 <library-name>
 
 % Example
 \include "openlilylib"
 \useLibrary GridLY
+
+\useLibrary \with
+  colorize = ##f
+}
+scholarly
 ```
 
-This will load the given library if it hasn't already been loaded (libraries and modules are kept track of
-and only loaded once). Whether or not a given library supports options is up to the library maintainers and
-can be looked up in the respective library's documentation.
+`\useLibrary` will load the given library if it hasn't already been loaded.  If
+options are given they are passed to the library, but it is up to each library
+to make any use of them.  Passing options that are not recognized by a library
+simply does nothing, so it doesn't harm either.
 
-Some libraries are self-contained units while others provide more control over using their contents by giving
-access to their individual modules that can be loaded through one of
+### Loading Modules
+
+Some libraries expose their full functionality as a self-contained unit by
+loading the library, while others provide more control and allow loading their
+functionality in fine-grained *units* or *modules*.
+
+Loading a module is very similar to loading a library, and the command `\useModule`
+has a very similar interface to `\useLibrary`:
 
 ```lilypond
-\useModule <library>.path.to.module
+\useModule #'(<library> path to module)
+
 \useModule \with {
-  option-1 = value
-  option-2 = value
+  optionOne = value
+  optionOne = value
 }
-<library>.path.to.module
+#'(<library> path to module)
 
 % Example:
 \include "openlilylib"
 \useLibrary ScholarLY
-\useModule scholarly.annotate
+\useModule #'(scholarly annotate)
 ```
 
-Again, modules are loaded only once, and it is up to the library maintainers to provide options or not.
+Again, modules are loaded only once, and it is up to the library maintainers to
+support options or not.
 
-### Unified Configuration
+**Note:** Before a module is loaded the containing library has to be loaded, as
+`\useModule` isn't capable of implicitly loading the library (yet).
 
-Libraries in `openLilyLib` share a common configuration infrastructure based on three commands: `\registerOption`, `\setOption` and `getOption`.
+**Note:** In theory `\useModule` can also be invoked using the dotted list
+notation, e.g. `\useModule scholarly.annotate`, but due to a parser bug in
+LilyPond (that was discovered on this occasion) this can cause problems depending
+on what comes next in the input file. Basically if the next item is a Scheme
+expression everything works fine but LilyPond expressions tend to fail. If you
+want to use the more modern dot notation you can always add an "empty" expression
+afterwards, e.g.
 
 ```lilypond
-\registerOption <library.path.to.option> <default-value>
+\include "openlilylib"
+\useLibrary ScholarLY
+\useModule scholarly.annotate
+#(display "")
+%...
+```
+
+## Unified Configuration
+
+`openLilyLib` provides a unified interface to handling library configuration.
+Libraries and modules can expose *options* to configure their behaviour. You
+have already seen the options that can be passed to a library or module while
+loading them, but options can be set (with some more control) with the
+independent command `\setOption`:
+
+```lilypond
 \setOption <library.path.to.option> <value>
-\getOption <library.path.to.option>
 
 % Examples
-\setOption test.options.one "Hello"
-\getOption test.options.one
-```
-
-End users will usually only use `\setOption` do configure the behaviour of a module by overriding the default
-values provided by the library. Only options can be set that have been prepared through `\registerOption`,
-trying to access an unknown option will result in a console warning.
-
-Options are stored in a hierarchical tree and accessed using the dot-list notation shown above. Having
-the library name as the root element is a convention but not enforced in any way.
-Which options are available and what kind of values they expect is up to the library maintainers and should be
-documented in each library's reference.
-
-```lilypond
-% Examples:
 \setOption scholarly.annotate.print ##t
 \setOption comptools.page-breaks #'(20 37 52 66 83 91)
 ```
 
-However, users can make use of that unified interface for storing arbitrary data they may use. For this
-options can be created using `\registerOption path.to.option <initial-value>` and later modified or retrieved
-using the `\get/\set` commands.  
-For advanced usages (e.g. iterating over a set of related options) it is possible to use the helper commands
-`\setChildOption` and `\getChildOption` that will be documented in the Contributor's Guide (**TODO**).
+Some options may be changed along the way (e.g. to switch a feature on and off)
+while others have a global effect.  Please refer to the library's documentation
+for more information on the available options and their effects.
+
+Users can make use of this unified interface to store data or options for their
+own purposes, e.g. in house or project libraries. Please refer to
+[Common Functionality](Common-Functionality) for more information.
 
 
 ### Basic Interface for Library Writers
