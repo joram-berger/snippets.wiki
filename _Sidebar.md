@@ -2,5 +2,8 @@
 
 * [[Home]]
     * [[Installation]]
-    * [[Basic Library Interface]]
+    * [[General Interface]]
     * [[Common Functionality]]
+    * [[Contributors Guide]]
+      * [[General Library Structure]]
+      * [[Configuration Management]]
