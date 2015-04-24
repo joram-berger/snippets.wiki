@@ -5,7 +5,10 @@
      - Learning Manual
      - Notation reference
      - explanation of contexts (Voice etc.)
-  - tutorials (how to ...) (partially: Joram)
+  - tutorials (how to ...) (partially: Joram)  
+    Questions:
+      - where to put them (existing places: *Scores of Beauty*, openlilylib/tutorials)
+      - maybe keep the idea of a "book" in mind
   - coding style and project structure guidelines (Kieren?)
     - in documentation: [Usage Chapter 5](http://www.lilypond.org/doc/v2.18/Documentation/usage/suggestions-for-writing-files)
   - examples (make own work public for others to get ideas about how to structure files and do tweaks etc.)
