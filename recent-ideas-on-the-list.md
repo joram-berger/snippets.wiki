@@ -4,8 +4,9 @@
   - improvents to existing docs:
      - Learning Manual
      - Notation reference
-  - tutorials (how to ...)
-  - coding style and project structure guidelines
+     - explanation of contexts (Voice etc.)
+  - tutorials (how to ...) (partially: Joram)
+  - coding style and project structure guidelines (Kieren?)
     - in documentation: [Usage Chapter 5](http://www.lilypond.org/doc/v2.18/Documentation/usage/suggestions-for-writing-files)
   - examples (make own work public for others to get ideas about how to structure files and do tweaks etc.)
   - overview images
@@ -24,3 +25,5 @@
 
 - Frontend
   - Frescobaldi: simplified rendering
+
+missing: Links to mails
