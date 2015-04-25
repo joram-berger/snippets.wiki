@@ -5,6 +5,7 @@ Starting from [this mail]() a long discussion followed in several threads about 
 2. Where are deficits of LilyPond?
 3. How to improve the current experience and how to help the users?
 
+*All things need manpower to be changed!*
 Here is a rough summary of the mails rather linking to them than repeating the discussion:
 
 ## Documentation and help
@@ -12,16 +13,25 @@ Here is a rough summary of the mails rather linking to them than repeating the d
   - [syntax highlighting](http://www.mail-archive.com/lilypond-user@gnu.org/msg100967.html)
     [#2578](https://code.google.com/p/lilypond/issues/detail?id=2578)
     [#1005](https://code.google.com/p/lilypond/issues/detail?id=1005)
+  - improve searching/search options
+  - [tags](http://www.mail-archive.com/lilypond-user@gnu.org/msg101096.html) for documentation sections
+  - [links](http://www.mail-archive.com/lilypond-user@gnu.org/msg101103.html) from [glossary](http://lilypond.org/doc/v2.18/Documentation/music-glossary/) to [NR](http://lilypond.org/doc/v2.18/Documentation/notation/index.html)
   - [screen casts](http://benlemon.me/blog/music/lilypond/operation-lilypond)
   - interactive guide like [this](https://code.google.com/p/lilypond/issues/detail?id=4200)
     - [combined](http://www.mail-archive.com/lilypond-user@gnu.org/msg100968.html) with [lilybin](http://lilybin.com/) ?
 
    - Creating LilyPond Object Models (explanation of contexts – Voice etc.) (Calixte)
-- tutorials (how to ...) (partially: Joram)  
+   - explain spacing in a simple way (making use of .-syntax and simple examples) (Joram?)
+- [tutorials](http://www.mail-archive.com/lilypond-user@gnu.org/msg100979.html) (templates with comments) (partially: Joram)  
   - [Gap](http://www.mail-archive.com/lilypond-user@gnu.org/msg100969.html) between Learning Manual and Notation reference,
   Questions:
-    - where to put them (existing places: *Scores of Beauty*, openlilylib/tutorials)
+    - [where](http://www.mail-archive.com/lilypond-user@gnu.org/msg100979.html) to put them (existing places: *Scores of Beauty*, [openlilylib/tutorials](http://lilypondblog.org/category/using-lilypond/tutorials/))
     - maybe keep the idea of a "book" in mind, also: presentation (seminar), html (web)
+  - [how to?](http://www.mail-archive.com/lilypond-user@gnu.org/msg100978.html)
+    - How to add slur, another voice, articulation, instrument, tuplet, closing barline?
+    - How to change input language, tempo, staff size, angle of beam?
+    - How to adjust page margins, group instruments, import MusicXML,... ?
+    - Very many such questions [possible](http://www.mail-archive.com/lilypond-user@gnu.org/msg101002.html)
 
 - coding [style](http://www.mail-archive.com/lilypond-user@gnu.org/msg100983.html), project structure guidelines, [best practice](http://www.mail-archive.com/lilypond-user@gnu.org/msg100973.html) 
   ([Kieren](http://www.mail-archive.com/lilypond-user@gnu.org/msg101010.html)
@@ -31,12 +41,25 @@ Here is a rough summary of the mails rather linking to them than repeating the d
   - Balance between [flexibility and standards](http://www.mail-archive.com/lilypond-user@gnu.org/msg101026.html)
   - opinions and experience wrt. \relative
 - examples (make own work public for others to get ideas about how to structure files and do tweaks etc.)
-- overview images
+- [overview](http://www.mail-archive.com/lilypond-user@gnu.org/msg101135.html)
+  [images](http://joramberger.de/files/lilypond_visualindex.pdf)
  
 ## Mutopia improvements
-  - coding style/structure (see above)
-  - up-to-date versions (issue X)
-  - quality of output 
+  - [shortcomings](http://www.mail-archive.com/lilypond-user@gnu.org/msg100856.html)
+    - coding style/structure (see above, reusability debated)
+    - up-to-date versions ([milestones](https://github.com/MutopiaProject/MutopiaProject/milestones))
+    - quality of output: Basic means for improvements:
+      - increase paper margins [#141](https://github.com/MutopiaProject/MutopiaProject/issues/141)
+      - use another text font
+      - manually improve page and line breaking (difficulty: A4 and letter requirement)
+  - there is [work ongoing](http://lilypondblog.org/2014/12/catching-up-with-the-mutopia-project/)
+  - increase visibility of good scores [#355](https://github.com/MutopiaProject/MutopiaProject/issues/355)
+  - [comparison](http://www.mail-archive.com/lilypond-user@gnu.org/msg100860.html) IMSLP <-> Mutopia 
+    - merge has been [abandoned](http://imslp.org/wiki/IMSLP:Community_Projects/Mutopia_score_archive)
+      ([talk](http://imslp.org/wiki/IMSLP_talk:Community_Projects/Mutopia_score_archive))
+    - different goals, complementing (310k vs. 1900, scans vs. editable, usable vs. open source, ...)
+    - link source from IMSLP to mutopia to provide sources and increase visibility
+  - followed by a [debate](http://www.mail-archive.com/lilypond-user@gnu.org/msg101175.html) on hand engraved vs. computer-assisted scores (["Limits of algorithmic typesetting"](http://www.mail-archive.com/lilypond-user@gnu.org/msg101189.html))
  
 ## import/export:
 - MEI support
@@ -46,6 +69,7 @@ Here is a rough summary of the mails rather linking to them than repeating the d
 - how to delete a measure from all staves (perhaps %n ... | )
 - separation of content and layout
   - discuss after OLL stylesheets and edition engraver progress
+- default margins (see "Mutopia" above)
 
 
 - Frontend
