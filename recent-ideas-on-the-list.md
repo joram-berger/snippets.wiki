@@ -9,6 +9,7 @@ Original summary:
 - that we (currently) can't guarantee straightforward migration paths.
 
 The discussion was mainly about:
+
 1. How (and if) to get publishing houses to use LilyPond?
 2. Where are deficits of LilyPond?
 3. How to improve the current experience and how to help the users?
