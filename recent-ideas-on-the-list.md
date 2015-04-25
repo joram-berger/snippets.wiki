@@ -70,14 +70,51 @@ Here is a rough summary of the mails rather linking to them than repeating the d
   - followed by a [debate](http://www.mail-archive.com/lilypond-user@gnu.org/msg101175.html) on hand engraved vs. computer-assisted scores (["Limits of algorithmic typesetting"](http://www.mail-archive.com/lilypond-user@gnu.org/msg101189.html))
  
 ## import/export:
-- MEI support
-- musicXML support
+[Important](http://www.mail-archive.com/lilypond-user@gnu.org/msg100685.html) for converting workflows from existing programs
+- formats:
+  - MEI support
+  - musicXML support
+- proof of concept: XYZ score -> MEI/MusicXML -> Lilypond (+stylesheet) -> beautiful pdf (with low amount of manual work)
+
+## Score creation cases
+[Scenarios](http://www.mail-archive.com/lilypond-user@gnu.org/msg100795.html)
+- producing scores "for the day" - editions without specialized demands and not necessarily intended for extra-long maintainment. 
+- producing scores on short notice
+- process existing material (either from the archives or from heterogenous contributors' systems)
+- scholarly editions and edition series with a long-term horizon.
+
+## why should a user choose LilyPond
+- [make a blog](http://www.mail-archive.com/lilypond-user@gnu.org/msg100832.html)
+- [real-life](http://www.mail-archive.com/lilypond-user@gnu.org/msg100832.html) example for quick score creation (using lilybin)
+- open-source, no [vendor lock-in](http://www.mail-archive.com/lilypond-user@gnu.org/msg100690.html) (but: can we guarantee the future?)
+- ["following the best traditions of classical music engraving."](http://www.lilypond.org/introduction.html)
+- Not the best tool for [composing](http://www.mail-archive.com/lilypond-user@gnu.org/msg100925.html)
+  - discussing real-world [examples](http://www.mail-archive.com/lilypond-user@gnu.org/msg100952.html)
+
+### Additional pros and cons for publishing houses
+Coming with the [question](http://www.mail-archive.com/lilypond-user@gnu.org/msg100690.html) whether it is a goal to [support](http://www.mail-archive.com/lilypond-user@gnu.org/msg100798.html) them and how LilyPond could profit.
+
+Pros:
+- version control, collaborative workflows
+
+Cons:
+- Limited support ressources (could be changed with engagement of publishers)
+
+## Visibility
+- free scores: Mutopia (see above)
+- [Music schools](http://www.mail-archive.com/lilypond-user@gnu.org/msg100811.html)
+  (but: considered not a "professional tool" = learning for which future?, learning curve of text input)
+- acceptance by music schools and therefore by publishers [needed](http://www.mail-archive.com/lilypond-user@gnu.org/msg100813.html)
 
 ## General issues:
-- how to delete a measure from all staves (perhaps %n ... | )
+- how to [delete a measure from all staves](http://www.mail-archive.com/lilypond-user@gnu.org/msg100923.html) 
+  - (perhaps %n ... | )
+  - possible in [Denemo's](http://www.mail-archive.com/lilypond-user@gnu.org/msg100927.html) layout
+  - now an Issue for Frescobaldi [#678](https://github.com/wbsoft/frescobaldi/issues/678)
 - separation of content and layout
-  - discuss after OLL stylesheets and edition engraver progress
+  - discuss after OLL stylesheets, [gridly](https://github.com/openlilylib/openlilylib/tree/master/ly/gridly) and edition engraver progress
 - default margins (see "Mutopia" above)
+- contributors [needed](http://www.mail-archive.com/lilypond-user@gnu.org/msg101143.html)
 
 
 - Frontend
