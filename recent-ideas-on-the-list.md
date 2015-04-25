@@ -1,11 +1,19 @@
-# recent ideas on the list
+# Recent ideas on the list
 
-Starting from [this mail]() a long discussion followed in several threads about (mainly)
+Starting from [this mail](http://www.mail-archive.com/lilypond-user@gnu.org/msg100682.html) a long discussion followed in several threads.
+Original summary:
+- most people in the business have moved away from taken the status quo with Finale and Sibelius for granted.
+- they know that they *have* to find new answers.
+- many (except a few die-hard reactionists) see that LilyPond and friends *can* offer answers to their questions
+- but they also see that these are maybe not the only possible answers and
+- that we (currently) can't guarantee straightforward migration paths.
+
+The discussion was mainly about:
 1. How (and if) to get publishing houses to use LilyPond?
 2. Where are deficits of LilyPond?
 3. How to improve the current experience and how to help the users?
 
-*All things need manpower to be changed!*
+**All these things need manpower to be changed!**
 Here is a rough summary of the mails rather linking to them than repeating the discussion:
 
 ## Documentation and help
