@@ -83,4 +83,5 @@ Here is a rough summary of the mails rather linking to them than repeating the d
 - Frontend
   - Frescobaldi: simplified rendering -> towards gui
 
-missing: Links to mails
+---
+Please *do* add keywords of important points that are missing and link to the mail where this is discussed. Please *do not* write long arguments directly in this wiki.
