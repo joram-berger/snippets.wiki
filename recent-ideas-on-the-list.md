@@ -1,6 +1,6 @@
 # Recent ideas on the list
 
-Starting from [this mail](http://www.mail-archive.com/lilypond-user@gnu.org/msg100682.html) a long discussion followed in several threads.
+Starting from [this mail](http://www.mail-archive.com/lilypond-user@gnu.org/msg100682.html) a long discussion followed in several threads (more [arguments here](http://www.mail-archive.com/lilypond-user@gnu.org/msg101062.html)).
 Original summary:
 - most people in the business have moved away from taken the status quo with Finale and Sibelius for granted.
 - they know that they *have* to find new answers.
